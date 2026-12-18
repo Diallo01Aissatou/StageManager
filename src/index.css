@@ -1,0 +1,119 @@
+
+@import "tailwindcss";
+
+/* Activation des classes dark: avec data-theme="dark" */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Police et couleurs personnalisées */
+@theme {
+  --font-sans: "Inter Variable", "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", "Cascadia Mono", "Consolas", monospace;
+
+  --color-marque: #c6303b;
+  --color-marque-fonce: #a82734;
+  --color-or: #b8860b;
+  --color-nuit: #1b2440;
+  --color-turquoise: #1f8fa3;
+  --color-p1: #c8962e;
+  --color-p2: #2b8a80;
+  --color-p3: #2f5ea8;
+  --color-p4: #cf4a3f;
+
+  --color-phase-preparation: #2e5496;
+  --color-phase-seance: #c6303b;
+  --color-phase-suivi: #21746b;
+  --color-succes: #23784f;
+}
+
+/* Couleurs utilisées dans les composants */
+@theme inline {
+  --color-page: var(--vg-page);
+  --color-panneau: var(--vg-panneau);
+  --color-panneau2: var(--vg-panneau2);
+  --color-ligne: var(--vg-ligne);
+  --color-txt: var(--vg-txt);
+  --color-dim: var(--vg-dim);
+  --color-faint: var(--vg-faint);
+  --color-ok: var(--vg-ok);
+  --color-ok-doux: var(--vg-ok-doux);
+  --color-vigilance: var(--vg-vigilance);
+  --color-vigilance-doux: var(--vg-vigilance-doux);
+  --color-alerte: var(--vg-alerte);
+  --color-alerte-doux: var(--vg-alerte-doux);
+  --color-info: var(--vg-info);
+  --color-info-doux: var(--vg-info-doux);
+  --color-voile: var(--vg-voile);
+  --color-lien: var(--vg-lien);
+  --color-bordure-champ: var(--vg-bordure-champ);
+  --color-nuit-texte: var(--vg-nuit-texte);
+  --color-serie-nuit: var(--vg-serie-nuit);
+  --color-inter-poles: var(--vg-inter-poles);
+  --color-speciale: var(--vg-speciale);
+}
+
+/* MODE CLAIR */
+:root {
+  --vg-page: #eceef1;
+  --vg-panneau: #fbfbfc;
+  --vg-panneau2: #f2f3f5;
+  --vg-ligne: #dadde2;
+  --vg-txt: #1f2328;
+  --vg-dim: #5b626c;
+  --vg-faint: #666c75;
+
+  --vg-ok: #196e45;
+  --vg-ok-doux: rgba(35, 120, 79, 0.12);
+  --vg-vigilance: #875800;
+  --vg-vigilance-doux: rgba(184, 134, 11, 0.14);
+  --vg-alerte: #ba242f;
+  --vg-alerte-doux: rgba(198, 48, 59, 0.1);
+  --vg-info: #0b6b7e;
+  --vg-info-doux: rgba(31, 143, 163, 0.12);
+  --vg-voile: rgba(16, 20, 28, 0.42);
+
+  --vg-lien: #037387;
+  --vg-bordure-champ: #898c91;
+  --vg-nuit-texte: #1b2440;
+  --vg-inter-poles: #6b4fa0;
+  --vg-speciale: #8a5a12;
+  --vg-serie-nuit: #1b2440;
+
+  color-scheme: light;
+}
+
+/* MODE SOMBRE */
+[data-theme="dark"] {
+  --vg-page: #070c17;
+  --vg-panneau: #0d1830;
+  --vg-panneau2: #14223f;
+  --vg-ligne: #26324e;
+  --vg-txt: #e7ecf5;
+  --vg-dim: #9aa8c2;
+  --vg-faint: #7a8aa6;
+
+  --vg-ok: #4fb985;
+  --vg-ok-doux: rgba(79, 185, 133, 0.16);
+  --vg-vigilance: #e2b84a;
+  --vg-vigilance-doux: rgba(226, 184, 74, 0.16);
+  --vg-alerte: #f15f69;
+  --vg-alerte-doux: rgba(236, 90, 100, 0.16);
+  --vg-info: #45b8cc;
+  --vg-info-doux: rgba(69, 184, 204, 0.16);
+  --vg-voile: rgba(2, 5, 12, 0.66);
+
+  --vg-lien: #45b8cc;
+  --vg-bordure-champ: #606c88;
+  --vg-nuit-texte: #b9c8ec;
+  --vg-inter-poles: #a58bd8;
+  --vg-speciale: #d9a54a;
+  --vg-serie-nuit: #9fb3e0;
+
+  color-scheme: dark;
+}
+
+/* Styles de base */
+@layer base {
+  body {
+    @apply bg-page text-txt;
+  }
+}

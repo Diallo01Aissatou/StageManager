@@ -20,8 +20,6 @@ const pageTitles = {
   "/stagiaires": "Stagiaires",
   "/projets": "Projets",
   "/taches": "Tâches",
-  "/stagiaires/ajouter": "Ajouter un stagiaire",
-  "/projets/ajouter": "Ajouter un projet",
 };
 
 export default function Header() {
@@ -35,13 +33,8 @@ export default function Header() {
   const user = useAuthStore((state) => state.user);
   const logout = useAuthStore((state) => state.logout);
 
-  const title = location.pathname.startsWith("/stagiaires/modifier")
-    ? "Modifier un stagiaire"
-    : location.pathname.startsWith("/projets/modifier")
-    ? "Modifier un projet"
-    : location.pathname === "/taches/ajouter"
-    ? "Ajouter une tâche"
-    : location.pathname.startsWith("/taches/") &&
+  const title = 
+     location.pathname.startsWith("/taches/") &&
       !location.pathname.includes("ajouter") &&
       !location.pathname.includes("modifier")
     ? "Détails de la tâche"
